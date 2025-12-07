@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amir Khan - Full Stack Developer Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: #0a0a0a;
+            color: #fff;
+            scroll-behavior: smooth;
+        }
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        .navbar {
+            position: fixed;
+            width: 100%;
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid rgba(0, 245, 255, 0.2);
+            transition: 0.3s;
+        }
+        .navbar.scrolled {
+            padding: 15px 50px;
+            box-shadow: 0 5px 30px rgba(0, 245, 255, 0.2);
+        }
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00f5ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: 2px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: 0.3s;
+            position: relative;
+            font-size: 15px;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #00f5ff, #ff00ff);
+            transition: 0.3s;
+        }
+        .nav-links a:hover {
+            color: #00f5ff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            padding: 150px 20px 80px;
+        }
+        .hero-content {
+            text-align: center;
+            z-index: 1;
+            max-width: 900px;
+        }
+        .profile-img-container {
+            width: 220px;
+            height: 220px;
+            margin: 0 auto 40px;
+            position: relative;
+            animation: float 3s ease-in-out infinite;
+        }
+        .profile-img-container::before {
+            content: '';
+            position: absolute;
+            inset: -6px;
+            background: linear-gradient(45deg, #00f5ff, #ff00ff, #00ff88, #00f5ff);
+            border-radius: 50%;
+            animation: rotate 4s linear infinite;
+            z-index: -1;
+        }
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #0a0a0a;
+            box-shadow: 0 0 60px rgba(0, 245, 255, 0.6);
+        }
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        .hero h1 {
+            font-size: 72px;
+            font-weight: 800;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #00f5ff, #ff00ff, #00ff88);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: glow 2s ease-in-out infinite;
+            letter-spacing: 3px;
+        }
+        .hero .subtitle {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #bbb;
+            font-weight: 400;
+        }
+        .hero .tagline {
+            font-size: 16px;
+            color: #888;
+            margin-bottom: 35px;
+            line-height: 1.6;
+        }
+        .social-links {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin: 35px 0;
+        }
+        .social-links a {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 22px;
+            transition: 0.3s;
+            border: 2px solid rgba(0, 245, 255, 0.3);
+        }
+        .social-links a:hover {
+            background: linear-gradient(135deg, #00f5ff, #ff00ff);
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 15px 40px rgba(0, 245, 255, 0.6);
+            border-color: transparent;
+        }
+        .btn {
+            padding: 16px 45px;
+            background: linear-gradient(135deg, #00f5ff, #ff00ff);
+            border: none;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+            box-shadow: 0 10px 30px rgba(0, 245, 255, 0.3);
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(0, 245, 255, 0.6);
+        }
+        .section {
+            padding: 100px 50px;
+            position: relative;
+        }
+        .section-title {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 70px;
+            background: linear-gradient(135deg, #00f5ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            position: relative;
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #00f5ff, #ff00ff);
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .skill-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 45px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            transition: 0.4s;
+            text-align: center;
+        }
+        .skill-box:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(0, 245, 255, 0.4);
+            border-color: #00f5ff;
+            background: rgba(0, 245, 255, 0.05);
+        }
+        .skill-box i {
+            font-size: 55px;
+            background: linear-gradient(135deg, #00f5ff, #ff00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 25px;
+            display: block;
+        }
+        .skill-box h3 {
+            font-size: 26px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+        .tag {
+            padding: 10px 18px;
+            background: rgba(0, 245, 255, 0.1);
+            border: 1px solid #00f5ff;
+            border-radius: 25px;
+            font-size: 14px;
+            color: #00f5ff;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+        .tag:hover {
+            background: rgba(0, 245, 255, 0.2);
+            transform: scale(1.05);
+        }
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .project-card {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 25px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.4s;
+        }
+        .project-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 60px rgba(255, 0, 255, 0.4);
+            border-color: #ff00ff;
+        }
+        .project-header {
+            padding: 35px;
+            background: linear-gradient(135deg, #00f5ff, #ff00ff);
+            font-weight: 600;
+        }
+        .project-header h3 {
+            font-size: 24px;
+        }
+        .project-body {
+            padding: 35px;
+        }
+        .project-body p {
+            line-height: 1.7;
+            color: #ccc;
+        }
+        .project-tech {
+            margin-top: 20px;
+            color: #00f5ff;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .timeline {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 100%;
+            background: linear-gradient(180deg, #00f5ff, #ff00ff);
+        }
+        .timeline-item {
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 35px;
+            border-radius: 20px;
+            border: 1px solid rgba(0, 245, 255, 0.2);
+            width: 45%;
+            position: relative;
+            transition: 0.3s;
+        }
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(0, 245, 255, 0.3);
+        }
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+        }
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 22px;
+            height: 22px;
+            background: #00f5ff;
+            border-radius: 50%;
+            top: 35px;
+            box-shadow: 0 0 25px #00f5ff;
+            border: 4px solid #0a0a0a;
+        }
+        .timeline-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: #00f5ff;
+        }
+        .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .cert-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 30px;
+            border-radius: 20px;
+            border-left: 5px solid #00f5ff;
+            transition: 0.3s;
+        }
+        .cert-card:hover {
+            transform: translateX(15px);
+            box-shadow: 0 15px 40px rgba(0, 245, 255, 0.4);
+            background: rgba(0, 245, 255, 0.05);
+        }
+        .cert-card h4 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 35px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 45px;
+            border-radius: 25px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.4s;
+        }
+        .achievement-card:hover {
+            transform: scale(1.08);
+            box-shadow: 0 25px 60px rgba(255, 0, 255, 0.4);
+            border-color: #ff00ff;
+        }
+        .achievement-icon {
+            font-size: 70px;
+            margin-bottom: 25px;
+        }
+        .achievement-card h3 {
+            font-size: 24px;
+            margin-bottom: 12px;
+            color: #00f5ff;
+        }
+        footer {
+            background: rgba(10, 10, 10, 0.95);
+            padding: 50px;
+            text-align: center;
+            border-top: 1px solid rgba(0, 245, 255, 0.2);
+        }
+        footer p {
+            color: #888;
+            margin: 8px 0;
+        }
+        @keyframes glow {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.4); }
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 42px; }
+            .hero .subtitle { font-size: 18px; }
+            .section { padding: 60px 20px; }
+            .section-title { font-size: 36px; }
+            .timeline::before { left: 20px; }
+            .timeline-content { width: calc(100% - 70px); margin-left: 70px !important; }
+            .timeline-dot { left: 20px; }
+            .navbar { padding: 15px 20px; }
+            .nav-links { display: none; }
+            .profile-img-container { width: 180px; height: 180px; }
+        }
+    </style>
+</head>
+<body>
+    <canvas class="particles" id="particles"></canvas>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo">AMIR</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="profile-img-container">
+                <img src="amir.jpeg" alt="Amir Khan" class="profile-img">
+            </div>
+            <h1>AMIR KHAN</h1>
+            <p class="subtitle">AI/ML Engineer | Data Analyst | Full Stack Developer</p>
+            <p class="tagline">B.Tech Computer Science Student at Lamrin Tech Skills University<br>Specializing in AI, Machine Learning & Data-Driven Solutions</p>
+            <div class="social-links">
+                <a href="tel:+917906946958" title="Call"><i class="fas fa-phone"></i></a>
+                <a href="mailto:amirkhan970786@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+                <a href="https://github.com/Amirkhan01" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+                <a href="https://linkedin.com/in/amirkhan970786" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <button class="btn" onclick="downloadResume()"><i class="fas fa-download"></i> Download Resume</button>
+            <a href="#contact" class="btn"><i class="fas fa-paper-plane"></i> Hire Me</a>
+        </div>
+    </section>
+
+    <section class="section" id="skills">
+        <h2 class="section-title">Technical Skills</h2>
+        <div class="skills-container">
+            <div class="skill-box">
+                <i class="fas fa-code"></i>
+                <h3>Programming</h3>
+                <div class="skill-tags">
+                    <span class="tag">C++</span>
+                    <span class="tag">Python</span>
+                    <span class="tag">JavaScript</span>
+                    <span class="tag">DSA</span>
+                </div>
+            </div>
+            <div class="skill-box">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Web Development</h3>
+                <div class="skill-tags">
+                    <span class="tag">React</span>
+                    <span class="tag">Node.js</span>
+                    <span class="tag">Express</span>
+                    <span class="tag">MongoDB</span>
+                    <span class="tag">Flask</span>
+                    <span class="tag">HTML/CSS</span>
+                </div>
+            </div>
+            <div class="skill-box">
+                <i class="fas fa-brain"></i>
+                <h3>AI & Data Analytics</h3>
+                <div class="skill-tags">
+                    <span class="tag">TensorFlow</span>
+                    <span class="tag">Scikit-learn</span>
+                    <span class="tag">Pandas</span>
+                    <span class="tag">NumPy</span>
+                    <span class="tag">Power BI</span>
+                    <span class="tag">Tableau</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="projects">
+        <h2 class="section-title">Featured Projects</h2>
+        <div class="projects-grid">
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🔐 Signature Verification System</h3>
+                </div>
+                <div class="project-body">
+                    <p>Built an ML-based signature verification system achieving 92% accuracy using deep learning, image preprocessing, and TensorFlow for secure authentication.</p>
+                    <p class="project-tech">Python • TensorFlow • OpenCV • Machine Learning</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🎓 University Finder Platform</h3>
+                </div>
+                <div class="project-body">
+                    <p>Developed a responsive web platform helping students discover universities with dynamic filters for location, fees, courses, and real-time search functionality.</p>
+                    <p class="project-tech">React • Node.js • MongoDB • Express</p>
+                </div>
+            </div>
+            <div class="project-card">
+                <div class="project-header">
+                    <h3>🛡️ Supply-Chain Attack Detection</h3>
+                </div>
+                <div class="project-body">
+                    <p>Created a security system for e-commerce that scans third-party scripts, validates SRI integrity, and flags untrusted vendors to prevent supply-chain attacks.</p>
+                    <p class="project-tech">JavaScript • Node.js • Security • Web APIs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="education">
+        <h2 class="section-title">Education</h2>
+        <div class="timeline">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>B.Tech Computer Science</h3>
+                    <p>Lamrin Tech Skills University, Ropar, Punjab</p>
+                    <p style="color: #00f5ff; margin-top: 10px; font-weight: 600;">2023 - 2027</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>12th Standard</h3>
+                    <p>MA Islamia Inter College, Bidhuna, Auraiya</p>
+                    <p style="color: #00f5ff; margin-top: 10px; font-weight: 600;">2023</p>
+                </div>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-content">
+                    <h3>10th Standard</h3>
+                    <p>MA Islamia Inter College, Bidhuna, Auraiya</p>
+                    <p style="color: #00f5ff; margin-top: 10px; font-weight: 600;">2021</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Certifications</h2>
+        <div class="cert-grid">
+            <div class="cert-card">
+                <h4>🔒 Cybersecurity Leadership</h4>
+                <p style="color: #aaa;">Great Learning</p>
+            </div>
+            <div class="cert-card">
+                <h4>⛓️ Blockchain Basics</h4>
+                <p style="color: #aaa;">RISE Platform</p>
+            </div>
+            <div class="cert-card">
+                <h4>🛡️ Introduction to Cybersecurity</h4>
+                <p style="color: #aaa;">HP Foundation</p>
+            </div>
+            <div class="cert-card">
+                <h4>🐍 Python Programming</h4>
+                <p style="color: #aaa;">LinkedIn Learning</p>
+            </div>
+            <div class="cert-card">
+                <h4>📊 Deloitte Certification</h4>
+                <p style="color: #aaa;">Deloitte</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2 class="section-title">Achievements</h2>
+        <div class="achievements-grid">
+            <div class="achievement-card">
+                <div class="achievement-icon">🏆</div>
+                <h3>Winner</h3>
+                <p>Quiz Mania & Sports Logo Design Competition</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">🥈</div>
+                <h3>Finalist</h3>
+                <p>Bug Jilla Hackathon</p>
+            </div>
+            <div class="achievement-card">
+                <div class="achievement-icon">🎯</div>
+                <h3>Active Participant</h3>
+                <p>SIH Hackathon, ISTE, Blind Coding Competitions</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="contact">
+        <h2 class="section-title">Let's Connect</h2>
+        <div style="text-align: center; max-width: 700px; margin: 0 auto;">
+            <p style="font-size: 20px; margin-bottom: 35px; color: #bbb; line-height: 1.7;">I'm actively seeking opportunities in AI/ML Engineering, Data Analytics, and Full Stack Development. Let's collaborate and build intelligent, data-driven solutions together!</p>
+            <a href="mailto:amirkhan970786@gmail.com" class="btn"><i class="fas fa-envelope"></i> Email Me</a>
+            <a href="https://linkedin.com/in/amirkhan970786" target="_blank" class="btn"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="https://github.com/Amirkhan01" target="_blank" class="btn"><i class="fab fa-github"></i> GitHub</a>
+        </div>
+    </section>
+
+    <footer>
+        <p style="font-size: 16px; margin-bottom: 10px;">&copy; 2024 Amir Khan. All Rights Reserved.</p>
+        <p>Designed & Developed with <span style="color: #ff00ff;">❤</span> by Amir Khan</p>
+    </footer>
+
+    <script>
+        const canvas = document.getElementById('particles');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const particles = [];
+        for (let i = 0; i < 120; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                vx: (Math.random() - 0.5) * 0.6,
+                vy: (Math.random() - 0.5) * 0.6,
+                size: Math.random() * 2.5
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = 'rgba(0, 245, 255, 0.6)';
+            particles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        function downloadResume() {
+            const a = document.createElement('a');
+            a.href = 'resume11.pdf';
+            a.download = 'Amir_Khan_Resume.pdf';
+            a.click();
+        }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
